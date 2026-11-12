@@ -14,7 +14,8 @@
 |------|--------|---------|-------------|
 | `20newsgroups_train.json` | JSON | 11,314 | Training documents with text + labels |
 | `20newsgroups_test.json` | JSON | 7,532 | Test documents with text + labels |
-| `20newsgroups_stats.csv` | CSV | 20 rows | Per-category document counts |
+| `20newsgroups_summary.csv` | CSV | 2 | Dataset-level totals and document-length statistics for the train and test subsets |
+| `20newsgroups_class_counts.csv` | CSV | 40 | Per-class document counts for each of the 20 categories in the train and test subsets |
 
 ---
 
@@ -29,6 +30,29 @@
 | `target_names` | list[str] | Category labels (20 newsgroup names) |
 | `filenames` | list[str] | Original file paths in corpus |
 | `DESCR` | str | Dataset description |
+
+### `20newsgroups_summary.csv`
+
+One row per subset (`train` or `test`).
+
+| Field | Type | Description |
+|-------|------|-------------|
+| `subset` | str | Dataset split (`train` or `test`) |
+| `n_samples` | int | Total number of documents in the subset |
+| `n_classes` | int | Number of categories represented (20) |
+| `avg_length` | float | Average document length |
+| `min_length` | int | Minimum document length |
+| `max_length` | int | Maximum document length |
+
+### `20newsgroups_class_counts.csv`
+
+One row per category for each subset (20 categories × 2 subsets = 40 rows).
+
+| Field | Type | Description |
+|-------|------|-------------|
+| `subset` | str | Dataset split (`train` or `test`) |
+| `class_name` | str | Newsgroup category name |
+| `count` | int | Number of documents in this category and subset |
 
 ### Categories (20)
 
